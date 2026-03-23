@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxia 3D de Amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="space-backdrop" aria-hidden="true"></div>
+
+  <main class="experience">
+    <section class="intro-card" id="intro-card">
+      <p class="intro-badge">Flores Amarillas Para Marlenne</p>
+      <div class="flower-emblem" aria-hidden="true">&#127803; &#127804; &#127803;</div>
+      <h1>Bienvenida, Marlenne</h1>
+      <p class="intro-copy">
+        Sabes cuando me preguntan cual es el centro de mi universo, digo que es...
+        t&uacute;. Entra a esta galaxia amarilla con flores, recuerdos y palabras
+        bonitas para ti.
+      </p>
+      <button class="launch-button" id="launch-button" type="button">
+        Descubrir mi universo
+      </button>
+      <p class="intro-hint">
+        Arrastra para girar, usa zoom para acercarte y prueba
+        <strong>W A S D</strong> o flechas para moverte.
+      </p>
+    </section>
+
+    <section class="galaxy-stage" id="galaxy-stage" aria-live="polite">
+      <div class="galaxy-canvas" id="galaxy-canvas"></div>
+      <div class="stage-vignette" aria-hidden="true"></div>
+
+      <div class="stage-overlay">
+        <div class="hud-panel hud-copy">
+          <p class="section-tag">Explora mi universo amarillo</p>
+          <h2>Marlenne, t&uacute; eres el centro de mi universo</h2>
+          <p class="hud-text">
+            Te amo, mi flor amarilla. Navega por la galaxia y mira c&oacute;mo
+            las flores amarillas, las fotos y mis palabras giran alrededor de ti.
+          </p>
+        </div>
+
+        <div class="hud-panel hud-help">
+          Arrastra para girar &middot; rueda o pellizca para acercarte &middot;
+          W A S D / flechas para desplazarte
+        </div>
+
+        <div class="stage-actions">
+          <button class="stage-button" id="recenter-button" type="button">
+            Volver al centro
+          </button>
+        </div>
+
+        <div class="loading-state" id="loading-state">
+          Preparando la galaxia 3D...
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

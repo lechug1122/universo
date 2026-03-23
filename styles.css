@@ -1,0 +1,403 @@
+:root {
+  --bg-dark: #050109;
+  --bg-mid: #221603;
+  --bg-pink: #5d4200;
+  --cream: #fff9df;
+  --soft-cream: rgba(255, 248, 214, 0.82);
+  --card-border: rgba(255, 223, 120, 0.2);
+  --button-bg: linear-gradient(135deg, #ffe97d, #f7c62a 55%, #ff9f1a);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: "Manrope", "Trebuchet MS", sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at top, rgba(255, 220, 87, 0.18), transparent 24%),
+    radial-gradient(circle at 80% 18%, rgba(255, 174, 36, 0.14), transparent 16%),
+    linear-gradient(180deg, #060401 0%, #120b02 42%, #221606 100%);
+}
+
+.space-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 10% 18%, rgba(255, 255, 255, 0.76) 0 1px, transparent 1px),
+    radial-gradient(circle at 26% 72%, rgba(255, 224, 125, 0.76) 0 1.2px, transparent 1.2px),
+    radial-gradient(circle at 44% 30%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1px),
+    radial-gradient(circle at 72% 14%, rgba(255, 208, 90, 0.72) 0 1.4px, transparent 1.4px),
+    radial-gradient(circle at 84% 54%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1px),
+    radial-gradient(circle at 90% 24%, rgba(255, 226, 120, 0.7) 0 1px, transparent 1px),
+    radial-gradient(circle at 76% 86%, rgba(255, 255, 255, 0.8) 0 1px, transparent 1px);
+  opacity: 0.55;
+  animation: driftSky 16s ease-in-out infinite;
+}
+
+.experience {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+}
+
+.intro-card,
+.galaxy-stage {
+  grid-area: 1 / 1;
+  width: min(80rem, 100%);
+  border-radius: 2rem;
+}
+
+.intro-card {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  text-align: center;
+  background: linear-gradient(180deg, rgba(28, 18, 4, 0.9), rgba(26, 16, 3, 0.76));
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(22px);
+  transition: transform 0.7s ease, opacity 0.7s ease, filter 0.7s ease;
+}
+
+.intro-card.is-hidden {
+  opacity: 0;
+  transform: scale(0.96) translateY(-1rem);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.intro-badge,
+.section-tag {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  font-size: 0.76rem;
+  color: rgba(255, 232, 161, 0.8);
+}
+
+.flower-emblem {
+  margin: 0.8rem 0 0.95rem;
+  font-size: clamp(3.3rem, 8vw, 5.4rem);
+  line-height: 1;
+  animation: sway 3.8s ease-in-out infinite;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  line-height: 0.96;
+}
+
+h1 {
+  font-size: clamp(3rem, 9vw, 5.6rem);
+  color: #fff1a8;
+  text-shadow: 0 0 1.8rem rgba(247, 198, 42, 0.22);
+}
+
+h2 {
+  font-size: clamp(2.5rem, 6vw, 4.6rem);
+  color: #fff2b5;
+}
+
+.intro-copy,
+.hud-text {
+  margin: 1.25rem auto 0;
+  max-width: 42rem;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.72;
+  color: var(--soft-cream);
+}
+
+.intro-copy strong,
+.hud-text strong {
+  color: #ffe15f;
+}
+
+.launch-button,
+.stage-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.95rem 1.5rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #5a3600;
+  background: var(--button-bg);
+  box-shadow: 0 1rem 2.3rem rgba(247, 170, 19, 0.34);
+  cursor: pointer;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.launch-button {
+  margin-top: 1.8rem;
+}
+
+.launch-button:hover,
+.stage-button:hover {
+  transform: translateY(-0.18rem) scale(1.02);
+  box-shadow: 0 1.3rem 2.8rem rgba(247, 170, 19, 0.42);
+}
+
+.launch-button:active,
+.stage-button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.launch-button:disabled,
+.stage-button:disabled {
+  cursor: default;
+  filter: saturate(0.92);
+}
+
+.intro-hint {
+  margin: 1rem 0 0;
+  color: rgba(255, 241, 190, 0.72);
+  font-size: 0.94rem;
+}
+
+.galaxy-stage {
+  position: relative;
+  min-height: min(92vh, 52rem);
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.98) translateY(1.5rem);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(255, 223, 105, 0.2), transparent 18%),
+    radial-gradient(circle at 50% 50%, rgba(255, 174, 36, 0.16), transparent 28%),
+    linear-gradient(180deg, rgba(8, 5, 1, 0.96), rgba(19, 12, 2, 0.96));
+  border: 1px solid rgba(255, 223, 120, 0.14);
+  box-shadow: 0 2.4rem 5.6rem rgba(0, 0, 0, 0.48);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.galaxy-stage.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+.galaxy-stage::before,
+.galaxy-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.1);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.galaxy-stage::before {
+  width: 1rem;
+  height: 1rem;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96), rgba(255, 214, 90, 0.92) 42%, rgba(255, 214, 90, 0) 74%);
+}
+
+.galaxy-stage::after {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid rgba(255, 239, 177, 0.9);
+  box-shadow: 0 0 1.8rem rgba(255, 196, 45, 0.72);
+}
+
+.galaxy-stage.is-bursting::before {
+  animation: supernova 1s ease forwards;
+}
+
+.galaxy-stage.is-bursting::after {
+  animation: shockwave 1.15s cubic-bezier(0.18, 0.67, 0.32, 1) forwards;
+}
+
+.galaxy-canvas,
+.stage-vignette,
+.stage-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.galaxy-canvas {
+  z-index: 1;
+}
+
+.galaxy-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage-vignette {
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, transparent 24%, rgba(0, 0, 0, 0.32) 74%, rgba(0, 0, 0, 0.72) 100%),
+    radial-gradient(circle at center, rgba(255, 214, 87, 0.08), transparent 40%);
+}
+
+.stage-overlay {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  pointer-events: none;
+}
+
+.hud-panel {
+  width: fit-content;
+  max-width: min(31rem, 92%);
+  padding: 1rem 1.1rem;
+  border-radius: 1.2rem;
+  border: 1px solid rgba(255, 226, 138, 0.16);
+  background: rgba(18, 12, 3, 0.48);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 1rem 2.2rem rgba(0, 0, 0, 0.22);
+}
+
+.hud-copy {
+  align-self: flex-start;
+}
+
+.hud-help {
+  align-self: center;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(255, 244, 205, 0.86);
+}
+
+.stage-actions {
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+.loading-state {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.85rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 226, 138, 0.18);
+  background: rgba(18, 12, 3, 0.78);
+  color: rgba(255, 248, 221, 0.92);
+  letter-spacing: 0.02em;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.34);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.galaxy-stage.is-ready .loading-state {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.96);
+  pointer-events: none;
+}
+
+@keyframes driftSky {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.82;
+    transform: translateY(0.4rem);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-6deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-0.25rem);
+  }
+}
+
+@keyframes supernova {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(18);
+  }
+}
+
+@keyframes shockwave {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  28% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(14);
+  }
+}
+
+@media (max-width: 720px) {
+  .experience {
+    padding: 0.85rem;
+  }
+
+  .intro-card,
+  .galaxy-stage {
+    border-radius: 1.45rem;
+  }
+
+  .intro-card {
+    padding: 1.8rem 1.2rem 1.6rem;
+  }
+
+  .galaxy-stage {
+    min-height: 86vh;
+  }
+
+  .stage-overlay {
+    padding: 0.9rem;
+  }
+
+  .hud-panel {
+    max-width: 100%;
+    padding: 0.88rem 0.95rem;
+  }
+
+  .hud-help {
+    font-size: 0.84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
